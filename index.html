@@ -47,6 +47,7 @@ section.on>*:nth-child(2){animation-delay:.05s}section.on>*:nth-child(3){animati
 .tile.done{background:rgba(255,69,58,.20);border-color:rgba(255,120,100,.45)}
 .tile.undone{color:#8b96ad}
 input[type=search]{width:100%;padding:12px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-size:15px;outline:none}
+.list-tools{display:flex;gap:10px;align-items:center;margin-bottom:6px}.list-tools input[type=search]{flex:1;min-width:0}.list-tools label{white-space:nowrap}@media(max-width:560px){.list-tools{flex-direction:column;align-items:stretch}.list-tools label{display:flex;justify-content:space-between;align-items:center}}
 input[type=search]:focus{border-color:rgba(255,122,92,.7);box-shadow:0 0 0 3px rgba(255,90,78,.22)}
 .btn{background:linear-gradient(180deg,#ff7a5c,#f04438);color:#fff;border:0;border-radius:14px;padding:13px 24px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(240,68,56,.38),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s ease}
 .btn:active{transform:scale(.96)}
@@ -102,8 +103,8 @@ label{font-size:13px;color:#c6cfe2}select{background:#171c2b;color:#fff;border:1
 
 <section id="tier"><div class="card"><h3>☆10難易度表</h3><div class="sub" id="tiersum"></div><div id="tiers"></div></div></section>
 
-<section id="list"><div class="card"><h3>全良リスト（☆10）</h3><div class="sub" style="margin-bottom:10px">番号は☆10全良の通し番号（全344曲中）です。新しい順に表示しています。</div>
-<input type="search" id="q" placeholder="曲名で検索"><div id="records"></div></div></section>
+<section id="list"><div class="card"><h3>全良リスト（☆10）</h3><div class="sub" style="margin-bottom:10px">番号は☆10全良の通し番号（全344曲中）です。初期表示は番号の新しい順（No.344→1）です。</div>
+<div class="list-tools"><input type="search" id="q" placeholder="曲名で検索"><label>並び順 <select id="sort"><option value="new" selected>新しい順（番号降順）</option><option value="old">古い順（番号昇順）</option><option value="title">曲名順</option></select></label></div><div id="records"></div></div></section>
 
 <section id="dan"><div class="card"><h3>段位道場（十段以降）</h3><div class="sub" id="dansum"></div><div class="legend"><span>● 金色＝課題曲 全良済み</span><span>○ 灰色＝未全良</span></div><div id="dans"></div>
 <p class="note">段位ごとの写真・動画はアプリ版でのみ登録・表示できます。</p></div></section>
@@ -130,7 +131,7 @@ $('goal').textContent='900曲まであと '+(900-T.zenryo_all)+'曲';
 const stats=[['難易度表',T.tier_done+' / '+T.tier_total],['おに総プレイ',T.oni_plays.toLocaleString()+'回'],
 ['プレイ済み譜面',T.oni_charts_played+' / '+T.oni_charts_total],['未全良☆10',T.tier_undone+'譜面']];
 $('stats').innerHTML=stats.map(s=>'<div class="stat"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>').join('');
-$('latest').innerHTML=D.latest.map(r=>{const rec=D.star10_records.find(x=>x.title===r.title);return '<div class="rec"><div class="recno"><span>☆10 No.</span><b>'+(rec?esc(rec.no):'—')+'</b></div><div><div class="rectitle">'+esc(r.title)+'</div><div class="recmeta">'+esc(r.date||'')+'</div></div></div>'}).join('');
+$('latest').innerHTML=D.star10_records.slice().sort((a,b)=>(+b.no||0)-(+a.no||0)).slice(0,D.latest.length).map(r=>'<div class="rec"><div class="recno"><span>☆10 No.</span><b>'+esc(r.no||'—')+'</b></div><div><div class="rectitle">'+esc(r.title)+'</div><div class="recmeta">'+esc(r.date||'')+'</div></div></div>').join('');
 $('danhist').innerHTML=D.dan_history.map(r=>'<div class="row"><div>'+esc(r.version)+'</div><div>'+esc(r.dan)+(r.pct?' <span class="m">上位'+r.pct+'%</span>':'')+'</div></div>').join('');
 $('years').innerHTML=Object.entries(D.year_star10).map(([y,n])=>'<div class="row"><div>'+y+'年</div><div>'+n+'曲</div></div>').join('');
 $('tiersum').textContent=T.tier_done+' / '+T.tier_total+' 譜面 全良済み';
@@ -139,11 +140,14 @@ $('tiers').innerHTML=D.tier_order.map(t=>{
  const done=cs.filter(c=>c.done).length;
  return '<div class="tier"><h3>'+esc(t)+' <span class="sub">'+done+'/'+cs.length+'</span></h3><div class="tiles">'+
  cs.map(c=>'<span class="tile '+(c.done?'done':'undone')+'" title="'+esc(c.date||'')+'">'+esc(c.title)+'</span>').join('')+'</div></div>'}).join('');
-function renderList(q=''){
+function renderList(q='',sort='new'){
  const rs=D.star10_records.filter(r=>!q||r.title.toLowerCase().includes(q.toLowerCase()));
- $('records').innerHTML=rs.slice().reverse().map(r=>'<div class="rec"><div class="recno"><span>☆10 No.</span><b>'+esc(r.no||'—')+'</b></div><div><div class="rectitle">'+esc(r.title)+(r.dani?' <span class="badge">段位内</span>':'')+'</div><div class="recmeta">'+esc(r.date||'日付不明')+(r.plays?' · '+r.plays+'回':'')+(r.rank?' · '+r.rank.toLocaleString()+'位':'')+(r.score?' · '+r.score.toLocaleString()+'点':'')+'</div></div></div>').join('')
+ if(sort==='old')rs.sort((a,b)=>(+a.no||0)-(+b.no||0));
+ else if(sort==='title')rs.sort((a,b)=>a.title.localeCompare(b.title,'ja'));
+ else rs.sort((a,b)=>(+b.no||0)-(+a.no||0));
+ $('records').innerHTML=rs.map(r=>'<div class="rec"><div class="recno"><span>☆10 No.</span><b>'+esc(r.no||'—')+'</b></div><div><div class="rectitle">'+esc(r.title)+(r.dani?' <span class="badge">段位内</span>':'')+'</div><div class="recmeta">'+esc(r.date||'日付不明')+(r.plays?' · '+r.plays+'回':'')+(r.rank?' · '+r.rank.toLocaleString()+'位':'')+(r.score?' · '+r.score.toLocaleString()+'点':'')+'</div></div></div>').join('')
  ||'<p class="note">該当なし</p>';}
-renderList(); $('q').addEventListener('input',e=>renderList(e.target.value));
+renderList(); $('q').addEventListener('input',e=>renderList(e.target.value,$('sort').value)); $('sort').addEventListener('change',e=>renderList($('q').value,e.target.value));
 let dtot=0,ddone=0;
 $('dans').innerHTML=D.dan_courses.versions.slice().reverse().map(v=>{
  const vt=v.courses.reduce((a,c)=>a+c.songs.length,0), vd=v.courses.reduce((a,c)=>a+c.songs.filter(x=>x.zenryo).length,0);
