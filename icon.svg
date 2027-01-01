@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <circle cx="128" cy="128" r="118" fill="#e83a2e"/>
+  <circle cx="128" cy="128" r="118" fill="none" stroke="#b91f16" stroke-width="6"/>
+  <g fill="#f7d9b0">
+    <circle cx="128" cy="18" r="7"/><circle cx="205" cy="51" r="7"/><circle cx="238" cy="128" r="7"/>
+    <circle cx="205" cy="205" r="7"/><circle cx="128" cy="238" r="7"/><circle cx="51" cy="205" r="7"/>
+    <circle cx="18" cy="128" r="7"/><circle cx="51" cy="51" r="7"/>
+  </g>
+  <ellipse cx="128" cy="132" rx="82" ry="76" fill="#fff7ec"/>
+  <circle cx="94" cy="116" r="10" fill="#26221f"/>
+  <circle cx="162" cy="116" r="10" fill="#26221f"/>
+  <circle cx="97" cy="112" r="3.5" fill="#fff"/>
+  <circle cx="165" cy="112" r="3.5" fill="#fff"/>
+  <ellipse cx="66" cy="146" rx="14" ry="9" fill="#ffb3a0"/>
+  <ellipse cx="190" cy="146" rx="14" ry="9" fill="#ffb3a0"/>
+  <path d="M92 146 Q128 186 164 146 Q128 160 92 146 Z" fill="#7a2d1d"/>
+  <path d="M104 158 Q128 176 152 158 Q128 166 104 158 Z" fill="#ff8a7a"/>
+  <path d="M70 78 Q92 62 112 76" fill="none" stroke="#26221f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M144 76 Q164 62 186 78" fill="none" stroke="#26221f" stroke-width="7" stroke-linecap="round"/>
+</svg>
