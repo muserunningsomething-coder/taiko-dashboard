@@ -1,3 +1,4 @@
-# taiko-dashboard
+太鼓の達人ダッシュボード
 
-Taiko no Tatsujin record videos are stored as GitHub Release assets.
+公開・表示専用コピー: https://muserunningsomething-coder.github.io/taiko-dashboard/
+動画は GitHub Releases の添付ファイルとして保存します。
