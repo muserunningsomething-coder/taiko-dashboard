@@ -1,20 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <circle cx="128" cy="128" r="118" fill="#e83a2e"/>
-  <circle cx="128" cy="128" r="118" fill="none" stroke="#b91f16" stroke-width="6"/>
-  <g fill="#f7d9b0">
-    <circle cx="128" cy="18" r="7"/><circle cx="205" cy="51" r="7"/><circle cx="238" cy="128" r="7"/>
-    <circle cx="205" cy="205" r="7"/><circle cx="128" cy="238" r="7"/><circle cx="51" cy="205" r="7"/>
-    <circle cx="18" cy="128" r="7"/><circle cx="51" cy="51" r="7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#dff3fb"/>
+      <stop offset="1" stop-color="#a8dcf2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a3"/>
+      <stop offset="0.5" stop-color="#f2c14e"/>
+      <stop offset="1" stop-color="#c98a1b"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d8"/>
+      <stop offset="1" stop-color="#ffe3a1"/>
+    </linearGradient>
+    <g id="mini">
+      <circle r="21" fill="#ffd94d" stroke="#e8a91c" stroke-width="3"/>
+      <circle cx="-7" cy="-3" r="3" fill="#26221f"/>
+      <circle cx="7" cy="-3" r="3" fill="#26221f"/>
+      <ellipse cx="-12" cy="5" rx="5" ry="3.4" fill="#ff8f7d"/>
+      <ellipse cx="12" cy="5" rx="5" ry="3.4" fill="#ff8f7d"/>
+      <path d="M-6 5 Q0 12 6 5 Q0 8 -6 5 Z" fill="#8a3324"/>
+    </g>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- big cream ribbon loop behind the body -->
+  <g transform="rotate(-14 256 300)">
+    <ellipse cx="256" cy="300" rx="208" ry="128" fill="none" stroke="#f3e2bd" stroke-width="42"/>
+    <ellipse cx="256" cy="300" rx="208" ry="128" fill="none" stroke="#e3c98f" stroke-width="42" stroke-dasharray="4 26" opacity="0.55"/>
   </g>
-  <ellipse cx="128" cy="132" rx="82" ry="76" fill="#fff7ec"/>
-  <circle cx="94" cy="116" r="10" fill="#26221f"/>
-  <circle cx="162" cy="116" r="10" fill="#26221f"/>
-  <circle cx="97" cy="112" r="3.5" fill="#fff"/>
-  <circle cx="165" cy="112" r="3.5" fill="#fff"/>
-  <ellipse cx="66" cy="146" rx="14" ry="9" fill="#ffb3a0"/>
-  <ellipse cx="190" cy="146" rx="14" ry="9" fill="#ffb3a0"/>
-  <path d="M92 146 Q128 186 164 146 Q128 160 92 146 Z" fill="#7a2d1d"/>
-  <path d="M104 158 Q128 176 152 158 Q128 166 104 158 Z" fill="#ff8a7a"/>
-  <path d="M70 78 Q92 62 112 76" fill="none" stroke="#26221f" stroke-width="7" stroke-linecap="round"/>
-  <path d="M144 76 Q164 62 186 78" fill="none" stroke="#26221f" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- mini don-chan faces riding the ribbon -->
+  <use href="#mini" transform="translate(72 356)"/>
+  <use href="#mini" transform="translate(112 428) scale(0.9)"/>
+  <use href="#mini" transform="translate(212 462) scale(0.85)"/>
+  <use href="#mini" transform="translate(330 456) scale(0.9)"/>
+  <use href="#mini" transform="translate(428 404)"/>
+  <use href="#mini" transform="translate(452 300) scale(0.85)"/>
+  <g transform="translate(56 262)">
+    <circle r="13" fill="url(#gold)" stroke="#b97e14" stroke-width="3"/>
+    <circle cy="4" r="3.4" fill="#8a5c0d"/>
+  </g>
+
+  <!-- body, tilted for a lively pose -->
+  <g transform="rotate(-6 272 280)">
+    <!-- black and gold outfit -->
+    <path d="M176 372 Q272 330 368 372 L384 452 Q272 486 160 452 Z" fill="#23202b"/>
+    <path d="M176 372 Q272 330 368 372 L374 404 Q272 366 170 404 Z" fill="url(#gold)"/>
+    <path d="M160 452 Q272 486 384 452 L380 470 Q272 502 164 470 Z" fill="#f5f0e6"/>
+    <circle cx="272" cy="424" r="17" fill="url(#gold)" stroke="#b97e14" stroke-width="3"/>
+    <path d="M272 412 v24 M260 424 h24" stroke="#8a5c0d" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- raised white-gloved hand (viewer right) -->
+    <path d="M356 392 Q408 356 420 306" fill="none" stroke="#23202b" stroke-width="34" stroke-linecap="round"/>
+    <g transform="translate(424 292)">
+      <circle r="30" fill="#ffffff" stroke="#d9d2c4" stroke-width="4"/>
+      <circle cx="-16" cy="-22" r="12" fill="#ffffff" stroke="#d9d2c4" stroke-width="4"/>
+      <circle cx="4" cy="-30" r="12" fill="#ffffff" stroke="#d9d2c4" stroke-width="4"/>
+      <circle cx="22" cy="-18" r="11" fill="#ffffff" stroke="#d9d2c4" stroke-width="4"/>
+    </g>
+    <!-- left hand -->
+    <path d="M188 396 Q146 420 128 452" fill="none" stroke="#23202b" stroke-width="32" stroke-linecap="round"/>
+    <circle cx="124" cy="460" r="24" fill="#ffffff" stroke="#d9d2c4" stroke-width="4"/>
+
+    <!-- drum face: cream with white rim -->
+    <circle cx="272" cy="262" r="118" fill="#ffffff"/>
+    <circle cx="272" cy="262" r="118" fill="none" stroke="#e5ddcb" stroke-width="5"/>
+    <circle cx="272" cy="262" r="102" fill="url(#face)"/>
+    <circle cx="228" cy="242" r="13" fill="#26221f"/>
+    <circle cx="316" cy="242" r="13" fill="#26221f"/>
+    <circle cx="232" cy="237" r="4.4" fill="#ffffff"/>
+    <circle cx="320" cy="237" r="4.4" fill="#ffffff"/>
+    <ellipse cx="196" cy="282" rx="19" ry="12" fill="#ffb3a0"/>
+    <ellipse cx="348" cy="282" rx="19" ry="12" fill="#ffb3a0"/>
+    <path d="M226 278 Q272 344 318 278 Q272 300 226 278 Z" fill="#a4261b"/>
+    <path d="M246 306 Q272 330 298 306 Q272 318 246 306 Z" fill="#ff8a7a"/>
+
+    <!-- red tassels at both sides of the face -->
+    <g stroke="#d92b20" stroke-width="7" stroke-linecap="round">
+      <path d="M162 196 q-8 34 -4 62"/>
+      <path d="M178 202 q-4 32 0 56"/>
+      <path d="M382 196 q8 34 4 62"/>
+      <path d="M366 202 q4 32 0 56"/>
+    </g>
+    <circle cx="168" cy="192" r="11" fill="url(#gold)" stroke="#b97e14" stroke-width="3"/>
+    <circle cx="376" cy="192" r="11" fill="url(#gold)" stroke="#b97e14" stroke-width="3"/>
+
+    <!-- crown: black vertical plate with gold emblem -->
+    <path d="M224 150 L232 34 Q272 18 312 34 L320 150 Q272 132 224 150 Z" fill="#23202b"/>
+    <path d="M224 150 L232 34 Q272 18 312 34 L320 150" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    <g stroke="url(#gold)" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M248 58 h48"/>
+      <path d="M272 46 v44"/>
+      <path d="M252 78 q20 14 40 0"/>
+      <path d="M258 102 h28"/>
+    </g>
+    <circle cx="272" cy="118" r="9" fill="#d92b20"/>
+
+    <!-- sweeping gold brim, ends turned up -->
+    <path d="M118 128 Q160 178 272 182 Q384 178 426 128 Q398 196 272 204 Q146 196 118 128 Z" fill="url(#gold)" stroke="#b97e14" stroke-width="4"/>
+    <!-- gems on the brim -->
+    <circle cx="176" cy="172" r="11" fill="#d92b20" stroke="#fff3d6" stroke-width="3"/>
+    <circle cx="224" cy="184" r="11" fill="#1f9d63" stroke="#fff3d6" stroke-width="3"/>
+    <circle cx="320" cy="184" r="11" fill="#7b4fd0" stroke="#fff3d6" stroke-width="3"/>
+    <circle cx="368" cy="172" r="11" fill="#d92b20" stroke="#fff3d6" stroke-width="3"/>
+    <!-- red and white tomoe-style medallion at the centre -->
+    <g transform="translate(272 178)">
+      <circle r="24" fill="#ffffff" stroke="#b97e14" stroke-width="4"/>
+      <path d="M0 -24 A24 24 0 0 1 0 24 A12 12 0 0 1 0 0 A12 12 0 0 0 0 -24 Z" fill="#d92b20"/>
+      <circle cy="-12" r="5" fill="#ffffff"/>
+      <circle cy="12" r="5" fill="#d92b20"/>
+    </g>
+  </g>
 </svg>
